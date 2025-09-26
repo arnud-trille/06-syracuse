@@ -2,7 +2,12 @@
 
 
 # imports
-from plotly.graph_objects import Scatter, Figure
+try:
+    from plotly.graph_objects import Scatter, Figure
+except ImportError:
+    print("Le module plotly n'est pas disponible. Vérifiez que vous utilisez le bon environnement Python.")
+    Scatter = None
+    Figure = None
 
 ### NE PAS MODIFIER ###
 def syr_plot(lsyr):
@@ -23,63 +28,32 @@ def syr_plot(lsyr):
 #######################
 
 def syracuse_l(n):
-    """retourne la suite de Syracuse de source n
-
-    Args:
-        n (int): la source de la suite
-
-    Returns:
-        list: la suite de Syracuse de source n
-    """
-
-    # votre code ici 
-    l = [ ]
+    l = [n]
+    while n > 1:
+        if n % 2 == 0:
+            n = n // 2
+        else:
+            n = n * 3 + 1
+        l.append(n)
     return l
 
 def temps_de_vol(l):
-    """Retourne le temps de vol d'une suite de Syracuse
-
-    Args:
-        l (list): la suite de Syracuse
-
-    Returns:
-        int: le temps de vol
-    """
-    
-    # votre code ici
-
-    n = 0
+    n = len(l) - 1
     return n
 
 def temps_de_vol_en_altitude(l):
-    """Retourne le temps de vol en altitude d'une suite de Syracuse
-
-    Args:
-        l (list): la suite de Syracuse
-
-    Returns:
-        int: le temps de vol en altitude
-    """
-
-    # votre code ici
-
+    altitude = l[0]
     n = 0
+    for val in l[1:]:
+        if val > altitude:
+            n += 1
+        else:
+            break
     return n
 
 
 def altitude_maximale(l):
-    """retourne l'altitude maximale d'une suite de Syracuse
-
-    Args:
-        l (list): la suite de Syracuse
-
-    Returns:
-        int: l'altitude maximale
-    """
-    
-    # votre code ici
-    
-    n = 0
+    n=max(l)
     return n
 
 
@@ -89,7 +63,9 @@ def altitude_maximale(l):
 def main():
 
     # vos appels à la fonction secondaire ici
-    lsyr = syracuse_l(15)
+    lsyr = syracuse_l(127)
+    print(syr_plot)
+    print(lsyr)
     syr_plot(lsyr)
     print(temps_de_vol(lsyr))
     print(temps_de_vol_en_altitude(lsyr))
